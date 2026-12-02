@@ -110,6 +110,8 @@ export const sidebarData = [
           { label: "Pincode Setup", link: "/master/pincode", icon: MastersIcon },
         ],
       },
+      // Keep last: admin-user permission codes are position based.
+      { label: "Payment Vendor Routing", link: "/master/payment-routing", icon: MastersIcon },
     ],
   },
   {
