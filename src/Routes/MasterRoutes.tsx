@@ -40,6 +40,7 @@ import PincodeMasterForm from "../Components/Organisms/PincodeMasterForm";
 import NetworkBankMasterForm from "../Components/Organisms/NetworkBankMasterForm";
 import VendorCredentialForm from "../Components/Organisms/VendorCredentialForm";
 import VendorRoutingMaster from "../Pages/Master/VendorRoutingMaster";
+import PaymentRoutingPage from "../Pages/Master/PaymentRouting/PaymentRoutingPage";
 import VendorRoutingForm from "../Components/Organisms/VendorRoutingForm";
 
 export const MasterRoutes = (
@@ -90,6 +91,7 @@ export const MasterRoutes = (
     />
 
      <Route path="/master/vendor-routing" element={<VendorRoutingMaster />} />
+    <Route path="/master/payment-routing" element={<PaymentRoutingPage />} />
     <Route path="/master/vendor-routing/add" element={<VendorRoutingForm mode="add" />} /> 
     <Route
       path="/master/vendor-routing/:id"
