@@ -133,6 +133,24 @@ export type AuditRow = {
   at: string;
 };
 
+export type CoverageRow = {
+  subProductId: string;
+  subProductTitle: string;
+  productName: string;
+  active: boolean;
+  defaultVendors: string[];
+  routings: number;
+  counts: { type: string; total: number; withRouting: number }[];
+};
+
+export type SeedResult = {
+  dryRun: boolean;
+  lines: string[];
+  linksCreated: number;
+  routingsCreated: number;
+  accountsAssigned: number;
+};
+
 const data = <T,>(p: Promise<{ data: { data: T } }>) => p.then((r) => r.data.data);
 
 /** Who is making the change, for the History tab (same source as editedBy on the other admin screens). */
@@ -185,6 +203,12 @@ export const routingApi = {
 
   simulate: (params: { subProductId: string; type: string; accountId: string; amount?: number | null }) =>
     data<SimulationResult>(axiosInstance.get(`${BASE}/simulate`, { params })),
+
+  coverage: () => data<CoverageRow[]>(axiosInstance.get(`${BASE}/coverage`)),
+  unassigned: (subProductId: string, type: string) =>
+    data<AccountOption[]>(axiosInstance.get(`${BASE}/unassigned`, { params: { subProductId, type } })),
+  seedDefaults: (dryRun: boolean, subProductIds: string[], accountTypes: string[]) =>
+    data<SeedResult>(axiosInstance.post(`${BASE}/seed-defaults`, { subProductIds, accountTypes }, { params: { dryRun } })),
 
   engine: () => data<SwitchStatus>(axiosInstance.get(`${BASE}/engine`)),
   saveEngine: (mode: string, pilotAccounts: AccountRef[]) =>
