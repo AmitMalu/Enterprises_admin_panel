@@ -34,8 +34,8 @@ const MenuRulesTab = () => {
   return (
     <div className="flex flex-col gap-4">
       <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-        Before choosing <b>Everyone</b>, assign a routing to every account that must keep its menus (Routings tab →
-        Manage). An account with no routing for a product will not see that product. Wallet functions (fund request,
+        Before choosing <b>Everyone</b>, assign a routing to every account that must keep its menus. The{" "}
+        <b>Set Up &amp; Coverage</b> tab shows who has no routing and can assign them in one click. An account with no routing for a product will not see that product. Wallet functions (fund request,
         transfers, reversals) and Verification are never hidden. Changes show after the account logs in again, and any
         error keeps the menu visible.
       </div>

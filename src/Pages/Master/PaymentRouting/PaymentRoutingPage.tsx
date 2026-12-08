@@ -6,6 +6,7 @@ import BreadCrumb from "../../../Components/Molecules/BreadCrumb";
 import RoutingsTab from "./RoutingsTab";
 import ProductVendorsTab from "./ProductVendorsTab";
 import CheckAccountTab from "./CheckAccountTab";
+import SetupTab from "./SetupTab";
 import EngineTab from "./EngineTab";
 import MenuRulesTab from "./MenuRulesTab";
 import HistoryTab from "./HistoryTab";
@@ -60,6 +61,7 @@ const PaymentRoutingPage = () => {
         <Tabs.List>
           <Tabs.Tab value="routings">Routings</Tabs.Tab>
           <Tabs.Tab value="vendors">Product Vendors</Tabs.Tab>
+          <Tabs.Tab value="setup">Set Up &amp; Coverage</Tabs.Tab>
           <Tabs.Tab value="check">Check an Account</Tabs.Tab>
           <Tabs.Tab value="engine">Routing Engine</Tabs.Tab>
           <Tabs.Tab value="menus">Menu Rules</Tabs.Tab>
@@ -72,6 +74,9 @@ const PaymentRoutingPage = () => {
           </Tabs.Panel>
           <Tabs.Panel value="vendors">
             <ProductVendorsTab subProducts={subProducts} />
+          </Tabs.Panel>
+          <Tabs.Panel value="setup">
+            <SetupTab />
           </Tabs.Panel>
           <Tabs.Panel value="check">
             <CheckAccountTab subProducts={subProducts} />
