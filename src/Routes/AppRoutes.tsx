@@ -15,6 +15,7 @@ import { WebSettingRoutes } from "./WebSettingRoutes";
 import { MyAccountRoutes } from "./MyAccountRoutes";
 import { NotFoundRoute } from "./NotFoundRoute";
 import { LogsRoute } from "./LogsRoute";
+import { MonitoringRoutes } from "./MonitoringRoutes";
 import FullPageLoader from "../Components/Layout/FullPageLoader";
 import TestComponent from "../Pages/TestComponent";
 
@@ -47,6 +48,7 @@ const AppRoutes = () => {
             {WebSettingRoutes}
             {MyAccountRoutes}
             {LogsRoute}
+            {MonitoringRoutes}
           </Route>
         </Route>
         <Route path="/test-error" element={<TestComponent />} />

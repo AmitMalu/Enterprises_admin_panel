@@ -8,6 +8,7 @@ import { IconChevronDown, IconKey, IconLogout, IconRefresh, IconUser, IconWallet
 import profileIcon from '../../assets/Images/user.png'
 import BrandLogo from '../Brand/BrandLogo'
 import { toast } from 'react-toastify'
+import MonitoringBell from './MonitoringBell'
 
 const Navbar: React.FC = () => {
 
@@ -95,6 +96,8 @@ const Navbar: React.FC = () => {
             <IconRefresh size={18} />
           </ActionIcon>
         </Tooltip>
+
+        <MonitoringBell />
 
         {/* Profile Dropdown */}
         <Menu shadow="md" width={200} position="bottom-end" radius="md">

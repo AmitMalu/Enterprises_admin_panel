@@ -4,6 +4,7 @@ import {
   LogsIcon,
   managementSvg,
   MastersIcon,
+  MonitoringIcon,
   MyProfileIcon,
   NotificationIcon,
   reportsSvg,
@@ -141,4 +142,14 @@ export const sidebarData = [
     ],
   },
   { label: "Activity Logs", icon: LogsIcon, initiallyOpened: false, link: "/logs" },
+  // Appended LAST on purpose: permission codes are position-based, so adding it at the end keeps every existing code.
+  {
+    label: "Monitoring",
+    icon: MonitoringIcon,
+    initiallyOpened: false,
+    links: [
+      { label: "Alerts Dashboard", link: "/monitoring", icon: MonitoringIcon },
+      { label: "Monitoring Rules", link: "/monitoring/rules", icon: MonitoringIcon },
+    ],
+  },
 ];

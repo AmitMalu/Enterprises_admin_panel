@@ -1403,6 +1403,17 @@ export const LogsIcon: React.FC<IconProps> = ({
   </svg>
 )
 
+export const MonitoringIcon: React.FC<IconProps> = ({
+  width = 24,
+  height = 24,
+  color = colors.brand.primary,
+}) => (
+  <svg className="ml-[-2px]" width={width} height={height} color={color} aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+    <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z" />
+    <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4m0 3.5v.01" />
+  </svg>
+)
+
 export const MyProfileIcon: React.FC<IconProps> = ({
   width = 24,
   height = 24,
