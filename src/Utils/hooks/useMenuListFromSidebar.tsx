@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { sidebarData } from "../../Config/Menus/MenuItems";
-import { WL_EXCLUDED_MENUS, WL_EXCLUDED_SUBMENUS } from "../filterSidebarByPermissions";
+import { NON_DELEGABLE_MENUS, WL_EXCLUDED_MENUS, WL_EXCLUDED_SUBMENUS } from "../filterSidebarByPermissions";
 
 interface UseMenuListFromSidebarProps {
     selectedMenus?: string[];
@@ -28,7 +28,7 @@ export const useMenuListFromSidebar = ({
         try {
             // Start with all non-dashboard menus
             let filteredMenus = sidebarData.filter(
-                (menu) => menu.link !== "/"
+                (menu) => menu.link !== "/" && !NON_DELEGABLE_MENUS.includes(menu.label)
             );
 
             // For WL roles, exclude certain top-level menus
@@ -64,7 +64,7 @@ export const useMenuListFromSidebar = ({
 
         // Build the same filtered menu list as above
         let filteredMenus = sidebarData.filter(
-            (menu) => menu.link !== "/"
+            (menu) => menu.link !== "/" && !NON_DELEGABLE_MENUS.includes(menu.label)
         );
 
         if (isWL) {

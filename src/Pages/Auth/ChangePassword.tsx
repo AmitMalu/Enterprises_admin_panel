@@ -1,6 +1,8 @@
 import { Form, Formik } from "formik";
 import * as Yup from "yup";
 import { changePassword } from "../../Redux/Features/Auth/Thunk";
+import { setUserInfo } from "../../Redux/Features/Auth/Reducer";
+import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { useAppDispatch } from "../../Redux/hooks";
 import ButtonComponent from "../../Components/Atoms/ButtonComponent";
@@ -38,6 +40,9 @@ const initialValues: FormType = {
 
 const ChangePassword = () => {
     const dispatch = useAppDispatch();
+    const navigate = useNavigate();
+    // true while the account still has the temporary password an admin generated
+    const mustChange = JSON.parse(localStorage.getItem("userInfo") || "{}")?.mustChangePassword === true;
     const username =
         JSON.parse(localStorage.getItem("userInfo") || "{}")?.mobileNumber || "" // Extract username from localstorage
 
@@ -59,6 +64,14 @@ const ChangePassword = () => {
                 toast.success(result.message);
                 resetForm();
                 setFormKey(k => k + 1);
+                if (mustChange) {
+                    // the temporary password is gone: let the user into the portal
+                    const stored = JSON.parse(localStorage.getItem("userInfo") || "{}");
+                    const updated = { ...stored, mustChangePassword: false };
+                    localStorage.setItem("userInfo", JSON.stringify(updated));
+                    dispatch(setUserInfo({ userInfo: updated }));
+                    navigate("/", { replace: true });
+                }
             } catch (err: any) {
                 toast.error(err || "Error While Changing Password");
             }
@@ -73,6 +86,11 @@ const ChangePassword = () => {
                 title={`Change Password`}
                 backPath="/"
             />
+            {mustChange && (
+                <div className="mx-auto mt-2 w-full sm:w-1/2 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-900 ring-1 ring-amber-200">
+                    You are signed in with a temporary password. Enter it as the old password and choose a new one to continue.
+                </div>
+            )}
             {/* Center wrapper */}
             <div className="flex-1 flex justify-center items-center">
                 <Formik

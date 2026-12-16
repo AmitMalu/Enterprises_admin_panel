@@ -85,7 +85,10 @@ axiosInstance.interceptors.response.use(
       // Only trigger logout if user is actually authenticated (has valid token)
       const token = localStorage.getItem("token");
       if (checkTokenValidity(token)) {
-        logoutUser("Session Expired, please try again after 5 minutes");
+        // The server explains why an employee session ended (shift over, account deactivated, outdated session).
+        const serverMessage = error.response?.data?.message;
+        const own = typeof serverMessage === "string" && /shift|employee|weekly off|outdated/i.test(serverMessage);
+        logoutUser(own ? serverMessage : "Session Expired, please try again after 5 minutes");
       }
     }
 
