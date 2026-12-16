@@ -1,6 +1,7 @@
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { checkTokenValidity, clearStorage } from "../Utils/utils";
 import { getAllowedBaseLinks } from "../Utils/getAllowedBaseLinks";
+import { canManageEmployees } from "../Utils/hierarchyRole";
 
 const ProtectedRoutes = () => {
   const token = localStorage.getItem("token");
@@ -18,6 +19,16 @@ const ProtectedRoutes = () => {
     .split(",")
     .map((p: string) => p.trim()) // ["0101", "0203", "0103"]
     .filter(Boolean);
+
+  // A temporary password (given by an admin) must be replaced before anything else can be used.
+  if (userInfo?.mustChangePassword === true && location.pathname !== "/change-password") {
+    return <Navigate to="/change-password" replace />;
+  }
+
+  // Employee Management is for SuperAdmin and Admin only (the server checks this too).
+  if (location.pathname.startsWith("/employees") && !canManageEmployees()) {
+    return <Navigate to="/" replace />;
+  }
 
   if (role === "AU" || role === "WLAU") {
     const allowedBaseLinks = getAllowedBaseLinks(role, permissions);

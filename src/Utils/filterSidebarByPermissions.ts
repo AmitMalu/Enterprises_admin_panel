@@ -1,10 +1,20 @@
 // utils/filterSidebarByPermissions.ts
 
 import { sidebarData } from "../Config/Menus/MenuItems";
+import { canManageEmployees, isSuperAdmin } from "./hierarchyRole";
 
 // ─── WL Exclusion Config ─────────────────────────────────────────────────────
 // Menus never shown to WL-hierarchy roles (WLAD / WLAU).
-export const WL_EXCLUDED_MENUS = ["Masters", "Activity Logs", "Notifications", "Monitoring"];
+export const WL_EXCLUDED_MENUS = ["Masters", "Activity Logs", "Notifications", "Monitoring", "Employee Management"];
+
+// Menus that can never be given to an Admin User / White-label User through permissions. They must stay LAST in
+// sidebarData so leaving them out of the permission list does not shift the codes of the other menus.
+export const NON_DELEGABLE_MENUS = ["Employee Management"];
+
+// Submenus only the SuperAdmin sees, keyed by parent menu label.
+export const SUPER_ADMIN_ONLY_SUBMENUS: Record<string, string[]> = {
+  "Employee Management": ["Departments", "Shifts"],
+};
 
 // Submenus never shown to WL-hierarchy roles, keyed by parent menu label.
 // Add new entries here whenever a submenu needs to be hidden for all WL roles.
@@ -23,8 +33,10 @@ export const filterSidebarByPermissions = (
   // Strip WL-excluded submenus from each menu's links for WL roles.
   const getVisibleLinks = (menuLabel: string, links: typeof sidebarData[number]["links"]) => {
     if (!links) return links;
-    if (!isWL) return links;
-    const excluded = WL_EXCLUDED_SUBMENUS[menuLabel] ?? [];
+    const excluded = [
+      ...(isWL ? WL_EXCLUDED_SUBMENUS[menuLabel] ?? [] : []),
+      ...(isSuperAdmin() ? [] : SUPER_ADMIN_ONLY_SUBMENUS[menuLabel] ?? []),
+    ];
     return excluded.length ? links.filter((l) => !excluded.includes(l.label)) : links;
   };
 
@@ -49,6 +61,9 @@ export const filterSidebarByPermissions = (
 
       // WL roles never see these menus
       if (isWL && WL_EXCLUDED_MENUS.includes(menu.label)) return null;
+
+      // Employee Management: SuperAdmin and Admin only, never through permissions
+      if (NON_DELEGABLE_MENUS.includes(menu.label) && (isPermissionBased || !canManageEmployees())) return null;
 
       // Strip WL-excluded submenus for this menu
       const visibleLinks = getVisibleLinks(menu.label, menu.links);

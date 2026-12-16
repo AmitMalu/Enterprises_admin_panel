@@ -16,6 +16,7 @@ import { MyAccountRoutes } from "./MyAccountRoutes";
 import { NotFoundRoute } from "./NotFoundRoute";
 import { LogsRoute } from "./LogsRoute";
 import { MonitoringRoutes } from "./MonitoringRoutes";
+import { EmployeeRoutes } from "./EmployeeRoutes";
 import FullPageLoader from "../Components/Layout/FullPageLoader";
 import TestComponent from "../Pages/TestComponent";
 
@@ -49,6 +50,7 @@ const AppRoutes = () => {
             {MyAccountRoutes}
             {LogsRoute}
             {MonitoringRoutes}
+            {EmployeeRoutes}
           </Route>
         </Route>
         <Route path="/test-error" element={<TestComponent />} />

@@ -152,4 +152,18 @@ export const sidebarData = [
       { label: "Monitoring Rules", link: "/monitoring/rules", icon: MonitoringIcon },
     ],
   },
+  // Appended LAST on purpose (position-based permission codes: it is menu 11). It is only for SuperAdmin and Admin and
+  // can never be given to an Admin User: see NON_DELEGABLE_MENUS in Utils/filterSidebarByPermissions.ts and
+  // employee.blocked-menu-codes on the server. Departments and Shifts are SuperAdmin only.
+  {
+    label: "Employee Management",
+    icon: managementSvg,
+    initiallyOpened: false,
+    links: [
+      { label: "Employees List", link: "/employees", icon: managementSvg },
+      { label: "Add Employee", link: "/employees/add", icon: managementSvg },
+      { label: "Departments", link: "/employees/departments", icon: managementSvg },
+      { label: "Shifts", link: "/employees/shifts", icon: managementSvg },
+    ],
+  },
 ];
